@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bracce.idn — Kafe Modern & Cozy di Mabu'un, Tabalong</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Warna & Tipografi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#231815',
+                        roast: '#3B2822',
+                        caramel: '#B87344',
+                        terracotta: '#9E5A33',
+                        cream: '#F9F5F0',
+                        latte: '#EFE7DC',
+                        muted: '#6E5E55',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Animasi Halus & Gaya Tambahan -->
+    <style>
+        body {
+            background-color: #F9F5F0;
+            color: #231815;
+            overflow-x: hidden;
+        }
+        /* Animasi reveal saat scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Glass effect untuk navbar saat scroll */
+        .navbar-scrolled {
+            background-color: rgba(249, 245, 240, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(35, 24, 21, 0.06);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-caramel selection:text-white">
+
+    <!-- ==========================================
+         1. NAVBAR STICKY
+         ========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+            <!-- Logo Teks -->
+            <a href="#beranda" class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-espresso flex items-center gap-1">
+                Bracce<span class="text-caramel">.</span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso/80">
+                <a href="#beranda" class="hover:text-caramel transition-colors">Beranda</a>
+                <a href="#tentang" class="hover:text-caramel transition-colors">Tentang</a>
+                <a href="#menu" class="hover:text-caramel transition-colors">Menu</a>
+                <a href="#fasilitas" class="hover:text-caramel transition-colors">Fasilitas</a>
+                <a href="#lokasi" class="hover:text-caramel transition-colors">Lokasi</a>
+            </nav>
+
+            <!-- Tombol CTA Kanan (Desktop) -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="https://maps.app.goo.gl/Ksdf49Xz69BaUbpX6" target="_blank" rel="noopener noreferrer" 
+                   class="px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-caramel transition-colors shadow-sm">
+                    Petunjuk Arah
+                </a>
+            </div>
+
+            <!-- Tombol Hamburger (Mobile) -->
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-espresso hover:bg-latte transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-cream/95 backdrop-blur-md border-b border-latte shadow-lg px-6 py-5 space-y-3">
+            <a href="#beranda" class="block py-2 text-base font-medium text-espresso hover:text-caramel mobile-link">Beranda</a>
+            <a href="#tentang" class="block py-2 text-base font-medium text-espresso hover:text-caramel mobile-link">Tentang</a>
+            <a href="#menu" class="block py-2 text-base font-medium text-espresso hover:text-caramel mobile-link">Menu</a>
+            <a href="#fasilitas" class="block py-2 text-base font-medium text-espresso hover:text-caramel mobile-link">Fasilitas</a>
+            <a href="#lokasi" class="block py-2 text-base font-medium text-espresso hover:text-caramel mobile-link">Lokasi</a>
+            <div class="pt-2">
+                <a href="https://maps.app.goo.gl/Ksdf49Xz69BaUbpX6" target="_blank" rel="noopener noreferrer"
+                   class="block w-full text-center px-5 py-3 rounded-full bg-espresso text-cream text-sm font-medium hover:bg-caramel transition-colors">
+                    Buka di Google Maps
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION
+         ========================================== -->
+    <section id="beranda" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
+        <!-- Aksen Dekoratif Latar -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[500px] h-[500px] bg-caramel/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[400px] h-[400px] bg-latte rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                <!-- Kolom Teks Hero -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal active">
+                    <!-- Badge Rating Google -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-latte shadow-sm mx-auto lg:mx-0">
+                        <div class="flex items-center text-amber-500">
+                            <!-- Ikon Bintang -->
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span class="text-sm font-semibold text-espresso">4.1 / 5</span>
+                        <span class="text-sm text-muted border-l border-latte pl-2.5">146 ulasan Google</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso leading-[1.15] tracking-tight">
+                        Ruang Hangat untuk <span class="italic text-caramel font-medium">Kopi Nikmat</span> & Cerita Tanpa Batas
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Selamat datang di <strong>Bracce (Bracce.idn)</strong>, kafe modern di Mabu'un, Tabalong. Nikmati racikan kopi spesialti, pilihan teh, dessert manis, hingga rice bowl & pasta dalam suasana yang cozy, tenang, dan estetik.
+                    </p>
+
+                    <!-- Tombol CTA Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-espresso text-cream font-medium hover:bg-caramel transition-all shadow-md hover:shadow-lg text-center">
+                            Lihat Menu & Layanan
+                        </a>
+                        <a href="#lokasi" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-espresso border border-espresso/15 font-medium hover:border-caramel hover:text-caramel transition-all text-center">
+                            Kunjungi Lokasi
+                        </a>
+                    </div>
+
+                    <!-- Highlight Kecil -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-muted font-medium">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-caramel"></span> Dine-in & Outdoor
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-caramel"></span> Menerima Reservasi
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-caramel"></span> Tersedia di GrabFood
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kolom Gambar Hero -->
+                <div class="lg:col-span-5 relative reveal active">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] sm:aspect-[4/4] lg:aspect-[4/5] border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x1000/3B2822/F9F5F0?text=Bracce.idn';"
+                             alt="Suasana hangat kafe Bracce.idn" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso/60 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-cream">
+                            <p class="text-xs uppercase tracking-widest text-cream/80 mb-1">Mabu'un, Tabalong</p>
+                            <p class="font-serif text-xl font-medium">Jl. Pelita, Kec. Murung Pudak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. TENTANG & SUASANA
+         ========================================== -->
+    <section id="tentang" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Kolom Visual -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal">
+                    <div class="space-y-4">
+                        <div class="rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x800/EFE7DC/231815?text=Great+Coffee';"
+                                 alt="Racikan Kopi Bracce" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="rounded-2xl overflow-hidden shadow-md aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=600&q=80" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x800/B87344/FFFFFF?text=Cozy+Space';"
+                                 alt="Interior Cozy Bracce" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Cerita & Suasana -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="text-caramel font-semibold text-sm tracking-widest uppercase">Tentang & Suasana</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+                        Lebih dari Sekadar Kafe, Ini Adalah Ruang Nyaman Anda
+                    </h2>
+                    <p class="text-muted leading-relaxed">
+                        Di Bracce (Bracce.idn), kami memadukan atmosfer <strong>casual, cozy, quiet, trendy, dan romantic</strong> dalam satu tempat. Baik Anda mencari sudut tenang untuk bekerja dengan laptop, tempat santai untuk <em>solo dining</em>, hingga ruang hangat untuk kumpul bareng grup dan keluarga.
+                    </p>
+
+                    <!-- Grid Tag Suasana -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3.5 rounded-xl bg-cream border border-latte text-center">
+                            <p class="font-semibold text-sm text-espresso">Kerja & Laptop</p>
+                            <p class="text-xs text-muted mt-0.5">Tenang & fokus</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cream border border-latte text-center">
+                            <p class="font-semibold text-sm text-espresso">Kumpul Grup</p>
+                            <p class="text-xs text-muted mt-0.5">Area lega & nyaman</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cream border border-latte text-center">
+                            <p class="font-semibold text-sm text-espresso">Solo Dining</p>
+                            <p class="text-xs text-muted mt-0.5">Me time berkualitas</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cream border border-latte text-center">
+                            <p class="font-semibold text-sm text-espresso">Makan Siang/Malam</p>
+                            <p class="text-xs text-muted mt-0.5">Menu mengenyangkan</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cream border border-latte text-center">
+                            <p class="font-semibold text-sm text-espresso">Romantic & Trendy</p>
+                            <p class="text-xs text-muted mt-0.5">Sudut estetik</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-cream border border-latte text-center">
+                            <p class="font-semibold text-sm text-espresso">Ramah Anak</p>
+                            <p class="text-xs text-muted mt-0.5">Aman untuk keluarga</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. KATEGORI MENU UNGGULAN
+         ========================================== -->
+    <section id="menu" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-caramel font-semibold text-sm tracking-widest uppercase">Menu & Sajian</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    Kategori Menu Unggulan
+                </h2>
+                <p class="text-muted mt-3 leading-relaxed">
+                    Dari seduhan kopi terbaik dan pilihan teh menyegarkan, hingga hidangan utama seperti rice bowl dan pasta yang siap menemani setiap momen Anda.
+                </p>
+            </div>
+
+            <!-- Card Layout Menu -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1: Kopi -->
+                <div class="group bg-white rounded-2xl overflow-hidden border border-latte shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/700x400/3B2822/F9F5F0?text=Kopi+Spesialti';"
+                             alt="Kopi Bracce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-espresso/85 text-cream text-xs font-medium backdrop-blur-sm">Favorit</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-espresso">Kopi Spesialti</h3>
+                        <p class="text-sm text-muted mt-2 leading-relaxed">
+                            <em>Great coffee</em> yang diracik dari biji kopi pilihan, tersedia dalam sajian espresso-based panas maupun dingin untuk menemani aktivitas Anda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Teh Pilihan -->
+                <div class="group bg-white rounded-2xl overflow-hidden border border-latte shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=700&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/700x400/9E5A33/FFFFFF?text=Teh+Pilihan';"
+                             alt="Teh Pilihan Bracce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-espresso">Pilihan Teh</h3>
+                        <p class="text-sm text-muted mt-2 leading-relaxed">
+                            <em>Great tea selection</em> dengan aroma menenangkan dan rasa menyegarkan. Alternatif tepat bagi Anda yang ingin menikmati sajian ringan tanpa kopi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Dessert -->
+                <div class="group bg-white rounded-2xl overflow-hidden border border-latte shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/700x400/B87344/FFFFFF?text=Dessert';"
+                             alt="Dessert Bracce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-caramel text-white text-xs font-medium">Wajib Coba</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-espresso">Dessert</h3>
+                        <p class="text-sm text-muted mt-2 leading-relaxed">
+                            <em>Great dessert</em> dengan paduan rasa manis yang pas. Teman terbaik untuk menyeruput kopi atau teh di sore hari yang santai.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Rice Bowl & Pasta -->
+                <div class="group bg-white rounded-2xl overflow-hidden border border-latte shadow-sm hover:shadow-xl transition-all duration-300 reveal sm:col-span-2 lg:col-span-2 flex flex-col sm:flex-row">
+                    <div class="sm:w-1/2 h-48 sm:h-auto overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x500/3B2822/F9F5F0?text=Rice+Bowl+%26+Pasta';"
+                             alt="Rice Bowl dan Pasta Bracce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="sm:w-1/2 p-6 sm:p-8 flex flex-col justify-center">
+                        <span class="text-xs font-semibold text-caramel uppercase tracking-wider mb-1">Hidangan Utama</span>
+                        <h3 class="font-serif text-2xl font-bold text-espresso">Rice Bowl & Pasta</h3>
+                        <p class="text-sm text-muted mt-2 leading-relaxed">
+                            Pilihan mangkok nasi (<em>rice bowl</em>) gurih dan aneka pasta hangat yang dimasak segar. Sangat pas untuk makan siang, makan malam, maupun santap santai bersama orang terdekat.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5: Quick Bite -->
+                <div class="group bg-white rounded-2xl overflow-hidden border border-latte shadow-sm hover:shadow-xl transition-all duration-300 reveal">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/700x400/EFE7DC/231815?text=Quick+Bite';"
+                             alt="Makanan Ringan Bracce" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-xl font-bold text-espresso">Quick Bite</h3>
+                        <p class="text-sm text-muted mt-2 leading-relaxed">
+                            Makanan ringan praktis dan lezat yang cocok untuk mengganjal lapar atau dinikmati bersama teman di meja nongkrong Anda.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Banner GrabFood -->
+            <div class="mt-10 p-6 sm:p-8 rounded-3xl bg-espresso text-cream flex flex-col sm:flex-row items-center justify-between gap-6 reveal">
+                <div class="text-center sm:text-left">
+                    <h3 class="font-serif text-2xl font-bold">Ingin Menikmati Bracce dari Rumah?</h3>
+                    <p class="text-cream/75 text-sm mt-1">Pesan menu favorit Anda secara online dengan mudah melalui GrabFood atau layanan takeout.</p>
+                </div>
+                <span class="px-6 py-3 rounded-full bg-caramel text-white font-semibold text-sm whitespace-nowrap shadow-md">
+                    Tersedia di GrabFood
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. FASILITAS & LAYANAN
+         ========================================== -->
+    <section id="fasilitas" class="py-20 sm:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-caramel font-semibold text-sm tracking-widest uppercase">Kenyamanan Anda</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                    Fasilitas & Layanan Lengkap
+                </h2>
+                <p class="text-muted mt-3 leading-relaxed">
+                    Kami memastikan setiap kunjungan Anda di Bracce berjalan nyaman, praktis, dan menyenangkan dari awal hingga akhir.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Fasilitas 1 -->
+                <div class="p-6 rounded-2xl bg-cream border border-latte flex items-start gap-4 hover:border-caramel/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-espresso">Dine-in & Area Outdoor</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">Dilengkapi <em>table service</em> ramah, area dalam yang nyaman, dan area outdoor terbuka.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 2 -->
+                <div class="p-6 rounded-2xl bg-cream border border-latte flex items-start gap-4 hover:border-caramel/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-espresso">Menerima Reservasi</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">Amankan meja favorit Anda untuk acara kumpul grup, diskusi, atau makan malam spesial.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 3 -->
+                <div class="p-6 rounded-2xl bg-cream border border-latte flex items-start gap-4 hover:border-caramel/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-espresso">Parkir Gratis Luas</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">Tersedia area parkir gratis yang memadai (<em>lot & street parking</em>) untuk motor dan mobil.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 4 -->
+                <div class="p-6 rounded-2xl bg-cream border border-latte flex items-start gap-4 hover:border-caramel/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-espresso">Pembayaran Lengkap</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">Mendukung tunai, kartu kredit/debit, serta pembayaran NFC/mobile yang praktis.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 5 -->
+                <div class="p-6 rounded-2xl bg-cream border border-latte flex items-start gap-4 hover:border-caramel/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-espresso">Ramah Anak</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">Lingkungan kafe yang aman dan nyaman untuk membawa anak maupun bersantai bersama keluarga.</p>
+                    </div>
+                </div>
+
+                <!-- Fasilitas 6 -->
+                <div class="p-6 rounded-2xl bg-cream border border-latte flex items-start gap-4 hover:border-caramel/50 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center text-caramel shadow-sm shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-espresso">Toilet Bersih</h3>
+                        <p class="text-sm text-muted mt-1 leading-relaxed">Fasilitas toilet yang bersih dan terawat untuk menunjang kenyamanan selama berkunjung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. LOKASI & INFORMASI KUNJUNGAN
+         ========================================== -->
+    <section id="lokasi" class="py-20 sm:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-latte grid grid-cols-1 lg:grid-cols-12 reveal">
+                <!-- Kolom Info Alamat -->
+                <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-center space-y-6">
+                    <div>
+                        <span class="text-caramel font-semibold text-sm tracking-widest uppercase">Kunjungi Kami</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-2">
+                            Lokasi & Informasi Kunjungan
+                        </h2>
+                    </div>
+
+                    <!-- Alamat Lengkap -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-caramel shrink-0 mt-0.5">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-espresso text-sm">Alamat Lengkap</h3>
+                                <p class="text-muted text-sm leading-relaxed mt-0.5">
+                                    RCHF+P8G, Jl. Pelita, Mabu'un, Kec. Murung Pudak, Kabupaten Tabalong, Kalimantan Selatan 71571
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Placeholder Jam Buka (Siap Diisi Pemilik) -->
+                        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-cream/70 border border-dashed border-caramel/40">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-caramel shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-espresso text-sm">Jam Operasional</h3>
+                                <p class="text-muted text-xs sm:text-sm mt-0.5">
+                                    [Isi jam buka & tutup di sini — contoh: Senin–Minggu, 09.00 – 22.00 WITA]
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Placeholder Kontak (Siap Diisi Pemilik) -->
+                        <div class="flex items-start gap-3.5 p-4 rounded-xl bg-cream/70 border border-dashed border-caramel/40">
+                            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-caramel shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-espresso text-sm">Telepon / WhatsApp Reservasi</h3>
+                                <p class="text-muted text-xs sm:text-sm mt-0.5">
+                                    [Isi nomor telepon atau WhatsApp resmi Bracce.idn di sini]
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Buka Google Maps & Salin Alamat -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a href="https://maps.app.goo.gl/Ksdf49Xz69BaUbpX6" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-espresso text-cream font-medium text-sm hover:bg-caramel transition-colors shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            Buka di Google Maps
+                        </a>
+                        <button id="copy-address-btn" type="button"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-cream text-espresso border border-latte font-medium text-sm hover:border-caramel hover:text-caramel transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            Salin Alamat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Visual Peta / Ilustrasi Lokasi -->
+                <div class="lg:col-span-6 relative min-h-[320px] bg-roast overflow-hidden flex items-center justify-center p-8 text-center">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/900x700/3B2822/F9F5F0?text=Bracce.idn+Location';"
+                         alt="Bracce Coffee Shop Mabu'un" class="absolute inset-0 w-full h-full object-cover opacity-40">
+                    <div class="relative z-10 bg-espresso/85 backdrop-blur-md p-8 rounded-2xl border border-white/10 max-w-sm shadow-2xl">
+                        <div class="w-14 h-14 rounded-full bg-caramel text-white flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-cream">Bracce (Bracce.idn)</h3>
+                        <p class="text-cream/80 text-sm mt-2">Mabu'un, Kec. Murung Pudak<br>Kab. Tabalong, Kalimantan Selatan</p>
+                        <div class="mt-4 inline-flex items-center gap-1.5 text-amber-400 text-sm font-medium">
+                            <span>★ 4.1</span>
+                            <span class="text-cream/60">(146 ulasan Google)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. FOOTER MINIMALIS
+         ========================================== -->
+    <footer class="bg-espresso text-cream/80 py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <a href="#beranda" class="font-serif text-2xl font-bold text-cream tracking-tight">
+                    Bracce<span class="text-caramel">.</span>
+                </a>
+                <p class="text-xs text-cream/60 mt-1">Jl. Pelita, Mabu'un, Kec. Murung Pudak, Tabalong</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-sm">
+                <a href="#beranda" class="hover:text-caramel transition-colors">Beranda</a>
+                <a href="#tentang" class="hover:text-caramel transition-colors">Tentang</a>
+                <a href="#menu" class="hover:text-caramel transition-colors">Menu</a>
+                <a href="#fasilitas" class="hover:text-caramel transition-colors">Fasilitas</a>
+                <a href="#lokasi" class="hover:text-caramel transition-colors">Lokasi</a>
+            </div>
+
+            <div class="text-xs text-cream/50 text-center md:text-right">
+                &copy; 2026 Bracce.idn. Seluruh hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notifikasi Toast (pengganti alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-espresso text-cream text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        Alamat berhasil disalin!
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERAKSI & ANIMASI
+         ========================================== -->
+    <script>
+        // 1. Efek Navbar saat di-scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('navbar-scrolled', 'py-3');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('navbar-scrolled', 'py-3');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // 2. Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. Animasi Reveal saat Scroll menggunakan IntersectionObserver
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // 4. Tombol Salin Alamat dengan Toast Notification
+        const copyBtn = document.getElementById('copy-address-btn');
+        const toast = document.getElementById('toast');
+        const fullAddress = "RCHF+P8G, Jl. Pelita, Mabu'un, Kec. Murung Pudak, Kabupaten Tabalong, Kalimantan Selatan 71571";
+
+        copyBtn.addEventListener('click', () => {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = fullAddress;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                }, 2500);
+            } catch (err) {
+                console.error('Gagal menyalin alamat:', err);
+            }
+            document.body.removeChild(tempInput);
+        });
+    </script>
+</body>
+</html>
